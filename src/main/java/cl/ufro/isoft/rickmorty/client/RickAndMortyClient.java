@@ -3,13 +3,16 @@ package cl.ufro.isoft.rickmorty.client;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Component;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 
 import cl.ufro.isoft.rickmorty.model.Personaje;
+import cl.ufro.isoft.rickmorty.model.Ubicacion;
 
 /**
  * Cliente HTTP de la Rick and Morty API, compartido por todos los desafíos.
@@ -38,6 +41,16 @@ public class RickAndMortyClient {
 		}
 		String lista = ids.stream().map(String::valueOf).collect(Collectors.joining(","));
 		return List.of(get("/character/" + lista, Personaje[].class));
+	}
+
+	/** Ubicación con el ID indicado, o vacío si la API responde 404. */
+	public Optional<Ubicacion> ubicacion(int id) {
+		try {
+			return Optional.ofNullable(get("/location/" + id, Ubicacion.class));
+		}
+		catch (HttpClientErrorException.NotFound e) {
+			return Optional.empty();
+		}
 	}
 
 	/** GET a la API con caché: la clave es la ruta, por ejemplo "/character/1,2". */
