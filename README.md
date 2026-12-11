@@ -23,7 +23,8 @@ Incluye:
 
 Complete esta tabla antes de comenzar:
 
-| Integrante | Usuario GitHub | Desafíos |
-|------------|----------------|----------|
-|            |                | 1 y 3    |
-|            |                | 2 y 4    |
+| Integrante      | Usuario GitHub | Desafíos |
+|-----------------|----------------|----------|
+| Christian Muñoz | Christian21321 | 1 y 3    |
+| Hector Chavez   | mnomann        | 2 y 4    |
+
